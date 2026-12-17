@@ -12,15 +12,22 @@ spec:
             operator: In
             values:
             - ap-southeast-2a
-            # - ap-southeast-2b
-      # preferredDuringSchedulingIgnoredDuringExecution:
-      # - weight: 1
-      #   preference:
-      #     matchExpressions:
-      #     - key: another-node-label-key
-      #       operator: In
-      #       values:
-      #       - another-node-label-value
+            - ap-southeast-2b
+      preferredDuringSchedulingIgnoredDuringExecution:
+      - weight: 100
+        preference:
+          matchExpressions:
+          - key: topology.kubernetes.io/zone
+            operator: In
+            values:
+            - ap-southeast-2b
+      - weight: 50
+        preference:
+          matchExpressions:
+          - key: topology.kubernetes.io/zone
+            operator: In
+            values:
+            - ap-southeast-2a
   containers:
   - name: nginx
     image: nginx:latest
