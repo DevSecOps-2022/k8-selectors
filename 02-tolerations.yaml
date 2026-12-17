@@ -11,8 +11,8 @@ spec:
   - name: nginx
     image: nginx:latest
   tolerations:
-  - key: "hardware"
-    operator: "Equal"
-    value: "gpu"
-    effect: "NoExecute"
+  # - key: "hardware"
+  #   operator: "Equal"
+  #   value: "gpu"
+  #   effect: "NoExecute"
 
