@@ -21,7 +21,7 @@ spec:
   affinity:
     podAntiAffinity:
       requiredDuringSchedulingIgnoredDuringExecution:
-      - LabelSelector:
+      - labelSelector:
           matchExpressions:
           - key: tier
             operator: In
